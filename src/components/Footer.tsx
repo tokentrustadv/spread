@@ -27,7 +27,7 @@ const X_PROFILE_URL = "https://x.com/chipmahoney9";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-bg">
+    <footer className="bg-herb text-bg">
       <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:py-16">
         <div className="flex flex-col gap-8 border-b border-bg/10 pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pb-12">
           <div className="max-w-[520px]">

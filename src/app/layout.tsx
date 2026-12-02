@@ -1,17 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans, Quicksand } from "next/font/google";
+import { Instrument_Sans, Quicksand } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteUrl, missionLine } from "@/lib/site";
 import { Footer } from "@/components/Footer";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
-});
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -69,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrumentSans.variable} ${quicksand.variable}`}
+      className={`${instrumentSans.variable} ${quicksand.variable}`}
     >
       <body>
         <div className="ambient-glow">

@@ -20,7 +20,7 @@ const config: Config = {
         teal: { DEFAULT: "#1F8C86", tint: "#DFF2F0" },
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "serif"],
+        display: ["var(--font-instrument-sans)", "Arial", "Helvetica", "sans-serif"],
         body: ["var(--font-instrument-sans)", "sans-serif"],
         wordmark: ["var(--font-quicksand)", "sans-serif"],
       },

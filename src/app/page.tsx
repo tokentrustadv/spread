@@ -42,7 +42,7 @@ export default async function LandingPage({
 
   return (
     <DemoResultProvider>
-      <main className="mx-auto w-full max-w-[1120px] px-5 py-12 lg:py-16">
+      <main className="mx-auto w-full max-w-[1120px] px-5 py-10 lg:py-12">
         {/* ---------- Top nav ---------- */}
         <nav className="flex items-center justify-between">
           <Logo size={20} />
@@ -173,7 +173,7 @@ export default async function LandingPage({
         </div>
 
         {/* ---------- How it works ---------- */}
-        <section id="how-it-works" className="mt-12 scroll-mt-10 lg:mt-16">
+        <section id="how-it-works" className="mt-10 scroll-mt-10 lg:mt-14">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
               <SectionEyebrow>How it works</SectionEyebrow>
@@ -194,8 +194,9 @@ export default async function LandingPage({
                     Pick the favorite you&rsquo;d recommend anyway.
                   </p>
                   <p className="mt-1 text-sm text-soft">
-                    Start your board with one item from one restaurant near
-                    you.
+                    Start with one item from one restaurant &mdash; or
+                    combine two restaurants into a combo that doesn&rsquo;t
+                    exist anywhere else, and price it higher.
                   </p>
                 </div>
               </div>
@@ -233,7 +234,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Creator story ---------- */}
-        <section className="mt-12 lg:mt-16">
+        <section className="mt-10 lg:mt-14">
           <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
@@ -242,22 +243,18 @@ export default async function LandingPage({
               <p className="mt-4 text-[17px] text-soft">
                 Jordan picked one favorite from a restaurant down the
                 street, named it, and shared it with their followers.
-                That&rsquo;s a complete start &mdash; more can come later,
-                whenever it&rsquo;s worth it.
+                That&rsquo;s a complete start &mdash; delivered by them,
+                priced by them.
               </p>
               <p className="mt-3 text-[15px] text-soft">
-                A Spread starts with one item. Creators can optionally
-                combine up to three items across two restaurants when
-                that&rsquo;s worth doing. Either way, customers request the
-                complete Spread as published &mdash; a suggestion from a
-                customer is never an obligation to add an item or a stop.
-              </p>
-              <p className="mt-3 text-[15px] text-soft">
-                A two-restaurant combo isn&rsquo;t sold anywhere else
-                &mdash; it only exists because a creator made it. That&rsquo;s
-                real pricing power: many creators price a combo higher
-                than either restaurant&rsquo;s meal alone, since there&rsquo;s
-                nowhere else to get it.
+                One item is enough on its own. When it&rsquo;s worth it,
+                combine up to three items across two restaurants into a
+                combo that isn&rsquo;t sold anywhere else &mdash; many
+                creators price that higher than either restaurant&rsquo;s
+                meal alone, since there&rsquo;s nowhere else to get it.
+                Either way, customers request the Spread exactly as
+                published &mdash; a suggestion is never an obligation to
+                add anything.
               </p>
             </div>
 
@@ -287,7 +284,7 @@ export default async function LandingPage({
         {/* ---------- Interactive demo ---------- */}
         <section
           id="try-it"
-          className="-mx-5 mt-12 scroll-mt-10 bg-tomato-tint px-5 py-10 lg:mt-16 lg:rounded-card lg:py-14"
+          className="-mx-5 mt-10 scroll-mt-10 bg-tomato-tint px-5 py-8 lg:mt-14 lg:rounded-card lg:py-14"
         >
           <div className="mx-auto w-full max-w-[1120px]">
             <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-12">
@@ -324,7 +321,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- You control the flow ---------- */}
-        <section className="-mx-5 mt-12 bg-herb px-5 py-8 text-bg lg:mt-16 lg:rounded-card">
+        <section className="-mx-5 mt-10 bg-herb px-5 py-7 text-bg lg:mt-14 lg:rounded-card">
           <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="h-40 overflow-hidden rounded-card shadow-sm lg:h-32 lg:w-[220px] lg:shrink-0">
               <HandoffScene className="h-full w-full" />
@@ -356,7 +353,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Membership ---------- */}
-        <section className="mx-auto mt-12 max-w-[640px] lg:mt-16">
+        <section className="mx-auto mt-10 max-w-[640px] lg:mt-14">
           <div className="text-center">
             <SectionEyebrow>Membership</SectionEyebrow>
             <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight lg:text-4xl">
@@ -393,7 +390,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section className="mx-auto mt-12 max-w-[640px] lg:mt-16">
+        <section className="mx-auto mt-10 max-w-[640px] lg:mt-14">
           <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-3xl">
             A few more things
           </h2>
@@ -437,7 +434,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Closing ---------- */}
-        <section className="mx-auto mt-12 max-w-[560px] text-center lg:mt-16">
+        <section className="mx-auto mt-10 max-w-[560px] text-center lg:mt-14">
           <h2 className="font-display text-3xl font-extrabold leading-tight lg:text-4xl">
             Your first Spread could be around the corner.
           </h2>

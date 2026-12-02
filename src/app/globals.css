@@ -11,11 +11,7 @@
   h2,
   h3 {
     @apply font-display tracking-tight;
-    letter-spacing: -0.02em;
-  }
-
-  .font-display {
-    font-variation-settings: "SOFT" 60;
+    letter-spacing: -0.04em;
   }
 
   a:focus-visible,
