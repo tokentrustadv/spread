@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SignInForm } from "./SignInForm";
@@ -7,7 +8,6 @@ import { DemoResultProvider } from "./DemoResultContext";
 import { SampleRequestCard } from "./SampleRequestCard";
 import { FoodOnlyBadge } from "@/components/FoodOnlyBadge";
 import { Logo } from "@/components/Logo";
-import { HeroScene } from "@/components/HeroScene";
 import { GlazedChickenPlate } from "@/components/GlazedChickenPlate";
 import { HandoffScene } from "@/components/HandoffScene";
 import { BoardPreview } from "@/components/BoardPreview";
@@ -38,7 +38,7 @@ export default async function LandingPage({
 
   return (
     <DemoResultProvider>
-      <main className="mx-auto w-full max-w-[1120px] px-5 py-16">
+      <main className="mx-auto w-full max-w-[1120px] px-5 py-12 lg:py-16">
         {/* ---------- Hero ---------- */}
         {/* Mobile reads top-to-bottom as promise -> visual example -> action
             (order-1/2/3 on a flex column). Desktop uses the same three
@@ -79,8 +79,15 @@ export default async function LandingPage({
           </div>
 
           <div className="order-2 mx-auto mt-10 w-full max-w-[480px] lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mx-0 lg:mt-0 lg:self-center">
-            <div className="overflow-hidden rounded-card shadow-sm">
-              <HeroScene className="h-48 w-full sm:h-64" />
+            <div className="relative h-56 w-full overflow-hidden rounded-card shadow-sm sm:h-72">
+              <Image
+                src="/images/hero-handoff.jpg"
+                alt="A creator handing off a food delivery to a smiling customer at their door"
+                fill
+                priority
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+              />
             </div>
             <p className="mt-2 text-xs text-soft">
               A creator delivering their own favorite, to someone in their
@@ -153,7 +160,7 @@ export default async function LandingPage({
         </div>
 
         {/* ---------- Creator story ---------- */}
-        <section className="mt-16 lg:mt-20">
+        <section className="mt-12 lg:mt-16">
           <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
@@ -205,7 +212,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Product storytelling ---------- */}
-        <section id="try-it" className="mt-16 scroll-mt-10 lg:mt-20">
+        <section id="try-it" className="mt-12 scroll-mt-10 lg:mt-16">
           <div className="mx-auto max-w-[640px] text-center">
             <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
               See it come together.
@@ -229,7 +236,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- You control the flow ---------- */}
-        <section className="-mx-5 mt-16 bg-herb px-5 py-8 text-bg lg:mt-20 lg:rounded-card">
+        <section className="-mx-5 mt-12 bg-herb px-5 py-8 text-bg lg:mt-16 lg:rounded-card">
           <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="h-40 overflow-hidden rounded-card shadow-sm lg:h-32 lg:w-[220px] lg:shrink-0">
               <HandoffScene className="h-full w-full" />
@@ -261,7 +268,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Membership ---------- */}
-        <section className="mx-auto mt-16 max-w-[640px] lg:mt-20">
+        <section className="mx-auto mt-12 max-w-[640px] lg:mt-16">
           <div className="text-center">
             <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
               A membership, not a marketplace.
@@ -297,7 +304,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section className="mx-auto mt-16 max-w-[640px] lg:mt-20">
+        <section className="mx-auto mt-12 max-w-[640px] lg:mt-16">
           <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-3xl">
             A few more things
           </h2>
@@ -341,7 +348,7 @@ export default async function LandingPage({
         </section>
 
         {/* ---------- Closing ---------- */}
-        <section className="mx-auto mt-16 max-w-[560px] text-center lg:mt-20">
+        <section className="mx-auto mt-12 max-w-[560px] text-center lg:mt-16">
           <h2 className="font-display text-3xl font-extrabold leading-tight lg:text-4xl">
             Your first Spread could be around the corner.
           </h2>
