@@ -13,6 +13,7 @@ import { HandoffScene } from "@/components/HandoffScene";
 import { BoardPreview } from "@/components/BoardPreview";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { DemoViewToggle } from "@/components/DemoViewToggle";
+import { Node } from "@/components/Node";
 import {
   MenuIcon,
   PriceIcon,
@@ -174,61 +175,97 @@ export default async function LandingPage({
 
         {/* ---------- How it works ---------- */}
         <section id="how-it-works" className="mt-10 scroll-mt-10 lg:mt-14">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionEyebrow>How it works</SectionEyebrow>
-              <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight lg:text-5xl">
-                One restaurant.
-                <br />
-                <span className="text-hot">One favorite.</span>
-              </h2>
+          <div className="max-w-[640px]">
+            <SectionEyebrow>How it works</SectionEyebrow>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight lg:text-5xl">
+              One restaurant.
+              <br />
+              <span className="text-hot">One favorite.</span>
+            </h2>
+            <p className="mt-4 text-[17px] text-soft">
+              Start with one item you&rsquo;d recommend anyway, from one
+              restaurant near you &mdash; a complete offer on its own.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="w-full sm:flex-1">
+              <div className="relative h-48 w-full overflow-hidden rounded-card shadow-sm sm:h-52">
+                <Image
+                  src="/images/orange-chicken.jpg"
+                  alt="A plate of orange glazed chicken with rice"
+                  fill
+                  sizes="(min-width: 640px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-3 font-display text-base font-bold">
+                One favorite
+              </p>
+              <p className="text-sm text-soft">
+                One restaurant, delivered by you
+              </p>
             </div>
 
-            <div className="flex flex-col divide-y divide-line2">
-              <div className="flex gap-4 pb-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
-                  <UtensilsIcon size={18} />
-                </span>
-                <div>
-                  <p className="font-display text-base font-bold">
-                    Pick the favorite you&rsquo;d recommend anyway.
-                  </p>
-                  <p className="mt-1 text-sm text-soft">
-                    Start with one item from one restaurant &mdash; or
-                    combine two restaurants into a combo that doesn&rsquo;t
-                    exist anywhere else, and price it higher.
-                  </p>
-                </div>
+            <div className="flex shrink-0 justify-center">
+              <Node size="lg" />
+            </div>
+
+            <div className="w-full sm:flex-1">
+              <div className="relative h-48 w-full overflow-hidden rounded-card shadow-sm sm:h-52">
+                <Image
+                  src="/images/steak-fries.jpg"
+                  alt="A plate of loaded steak fries"
+                  fill
+                  sizes="(min-width: 640px) 45vw, 100vw"
+                  className="object-cover"
+                />
               </div>
-              <div className="flex gap-4 py-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
-                  <AreaIcon size={18} />
-                </span>
-                <div>
-                  <p className="font-display text-base font-bold">
-                    Set your delivery area and hours.
-                  </p>
-                  <p className="mt-1 text-sm text-soft">
-                    Choose where you&rsquo;ll go, when you&rsquo;re
-                    available, and when to pause your board.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4 pt-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
-                  <ShareIcon size={18} />
-                </span>
-                <div>
-                  <p className="font-display text-base font-bold">
-                    Share it, accept requests, and deliver.
-                  </p>
-                  <p className="mt-1 text-sm text-soft">
-                    Followers request through your Spread link. You decide
-                    which requests to accept, then pick up and deliver it
-                    yourself.
-                  </p>
-                </div>
-              </div>
+              <p className="mt-3 font-display text-base font-bold">
+                A second favorite{" "}
+                <span className="font-normal text-soft">(optional)</span>
+              </p>
+              <p className="text-sm text-soft">
+                From another restaurant &mdash; together, a combo that
+                doesn&rsquo;t exist anywhere else
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-8">
+            <div className="flex gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                <UtensilsIcon size={16} />
+              </span>
+              <p className="text-sm text-soft">
+                <span className="font-display font-bold text-ink">
+                  Start with one item.
+                </span>{" "}
+                Delivered by you, your way.
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                <AreaIcon size={16} />
+              </span>
+              <p className="text-sm text-soft">
+                <span className="font-display font-bold text-ink">
+                  You control the flow.
+                </span>{" "}
+                Your area, your hours, every request you accept.
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                <ShareIcon size={16} />
+              </span>
+              <p className="text-sm text-soft">
+                <span className="font-display font-bold text-ink">
+                  Add a combo, charge more.
+                </span>{" "}
+                A second favorite makes something that doesn&rsquo;t exist
+                anywhere else.
+              </p>
             </div>
           </div>
         </section>
