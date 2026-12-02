@@ -11,6 +11,8 @@ import { Logo } from "@/components/Logo";
 import { GlazedChickenPlate } from "@/components/GlazedChickenPlate";
 import { HandoffScene } from "@/components/HandoffScene";
 import { BoardPreview } from "@/components/BoardPreview";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { DemoViewToggle } from "@/components/DemoViewToggle";
 import {
   MenuIcon,
   PriceIcon,
@@ -18,6 +20,8 @@ import {
   AreaIcon,
   RequestsIcon,
   MicIcon,
+  UtensilsIcon,
+  ShareIcon,
 } from "@/components/ControlIcons";
 
 export default async function LandingPage({
@@ -39,125 +43,194 @@ export default async function LandingPage({
   return (
     <DemoResultProvider>
       <main className="mx-auto w-full max-w-[1120px] px-5 py-12 lg:py-16">
-        {/* ---------- Hero ---------- */}
-        {/* Mobile reads top-to-bottom as promise -> visual example -> action
-            (order-1/2/3 on a flex column). Desktop uses the same three
-            pieces but places them explicitly on a 2-col/2-row grid — text
-            column (promise over action) beside a full-height image column —
-            rather than relying on order, which only reshuffles flex/grid
-            children and would otherwise fight the explicit placement. */}
-        <div className="flex flex-col lg:grid lg:grid-cols-2 lg:grid-rows-2 lg:items-center lg:gap-x-16">
-          <div className="order-1 mx-auto w-full max-w-[480px] lg:col-start-1 lg:row-start-1 lg:mx-0 lg:self-end">
-            <Logo size={20} />
-
-            <p className="mt-5 text-xs font-bold uppercase tracking-wide text-herb">
-              A membership for independent delivery creators
-            </p>
-
-            <h1 className="mt-3 font-display text-5xl font-extrabold leading-[1.04] lg:text-6xl">
-              One favorite.
-              <br />
-              Your price.
-              <br />
-              <span className="text-hot">Delivered by you.</span>
-            </h1>
-
-            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink/80">
-              Start with one restaurant favorite, set your delivered
-              price, and share it with your followers. You decide your
-              area, your hours, and every request you accept.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center rounded-full bg-tomato-tint px-3 py-1.5 text-xs font-semibold text-hot">
-                Food only · No drinks or cold items
-              </div>
-              <div className="inline-flex items-center rounded-full bg-herb/15 px-3 py-1.5 text-xs font-semibold text-herb">
-                $12 to start · covers your first 3 months
-              </div>
-            </div>
-          </div>
-
-          <div className="order-2 mx-auto mt-10 w-full max-w-[480px] lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mx-0 lg:mt-0 lg:self-center">
-            <div className="relative h-56 w-full overflow-hidden rounded-card shadow-sm sm:h-72">
-              <Image
-                src="/images/hero-handoff.jpg"
-                alt="A creator handing off a food delivery to a smiling customer at their door"
-                fill
-                priority
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="mt-2 text-xs text-soft">
-              A creator delivering their own favorite, to someone in their
-              own neighborhood.
-            </p>
-            <div className="mt-5">
-              <BoardPreview
-                handle="yourhandle"
-                displayName="Your Board"
-                initial="Y"
-                style="burger"
-                title="Your First Spread"
-                restaurant="A restaurant near you"
-                item="Your favorite item"
-                price={14}
-                area="Within 5 miles"
-                hours="Pick your hours"
-                sampleRequest={{
-                  customerName: "Sample customer",
-                  contactLabel: "Instagram: @example_customer",
-                }}
-              />
-            </div>
-          </div>
-
-          <div
-            id="signup"
-            className="order-3 mx-auto mt-8 w-full max-w-[480px] lg:col-start-1 lg:row-start-2 lg:mx-0 lg:mt-0 lg:self-start"
-          >
+        {/* ---------- Top nav ---------- */}
+        <nav className="flex items-center justify-between">
+          <Logo size={20} />
+          <div className="flex items-center gap-5">
+            <Link
+              href="#how-it-works"
+              className="hidden text-sm font-semibold text-ink hover:text-hot sm:inline"
+            >
+              How it works
+            </Link>
             {user ? (
-              <Link href="/board" className="btn-primary w-full">
+              <Link href="/board" className="btn-secondary px-4 py-2 text-sm">
                 Go to your board
               </Link>
             ) : (
-              <>
-                <SignInForm />
-                <p className="mt-2 text-xs text-soft">
-                  We&rsquo;ll email you a sign-in link. No password needed.
-                </p>
-                <div className="mt-3 flex items-center justify-center gap-4 text-sm font-semibold">
-                  <Link href="#try-it" className="text-hot hover:underline">
-                    Try building a Spread →
-                  </Link>
-                  <Link
-                    href="/example"
-                    className="text-soft hover:text-ink hover:underline"
-                  >
-                    See an example →
-                  </Link>
-                </div>
-              </>
+              <Link href="#try-it" className="btn-secondary px-4 py-2 text-sm">
+                Try the demo
+              </Link>
             )}
-            {params.error && (
-              <p className="mt-3 rounded-input bg-tomato-tint p-3 text-sm text-hot">
-                {params.error}
+          </div>
+        </nav>
+
+        {/* ---------- Hero ---------- */}
+        <div className="mt-6 overflow-hidden rounded-card border border-line2 bg-surface p-6 lg:mt-8 lg:p-8">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-10">
+            <div>
+              <SectionEyebrow>Creator-owned delivery</SectionEyebrow>
+
+              <h1 className="mt-3 font-display text-5xl font-extrabold leading-[1.04] lg:text-6xl">
+                One favorite.
+                <br />
+                Your price.
+                <br />
+                <span className="text-hot">Delivered by you.</span>
+              </h1>
+
+              <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink/80">
+                Turn the restaurant order you always recommend into a
+                delivery you run for your own followers. You choose your
+                area, your hours, and every request you accept.
               </p>
-            )}
+
+              <div id="signup" className="mt-6 max-w-[420px]">
+                {user ? (
+                  <Link href="/board" className="btn-primary w-full">
+                    Go to your board
+                  </Link>
+                ) : (
+                  <>
+                    <SignInForm />
+                    <p className="mt-2 text-xs text-soft">
+                      We&rsquo;ll email you a sign-in link. No password
+                      needed.
+                    </p>
+                  </>
+                )}
+                {params.error && (
+                  <p className="mt-3 rounded-input bg-tomato-tint p-3 text-sm text-hot">
+                    {params.error}
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center rounded-full bg-tomato-tint px-3 py-1.5 text-xs font-semibold text-hot">
+                  Food only · No drinks or cold items
+                </div>
+                <div className="inline-flex items-center rounded-full bg-herb/15 px-3 py-1.5 text-xs font-semibold text-herb">
+                  $12 to start · covers your first 3 months
+                </div>
+              </div>
+
+              <Link
+                href="/example"
+                className="mt-4 inline-block text-sm font-semibold text-soft hover:text-ink hover:underline"
+              >
+                See an example →
+              </Link>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[480px]">
+              <div className="relative h-72 w-full overflow-hidden rounded-card shadow-sm sm:h-[26rem]">
+                <Image
+                  src="/images/hero-handoff.jpg"
+                  alt="A creator handing off a food delivery to a smiling customer at their door"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-input bg-surface/95 p-3 shadow-sm backdrop-blur sm:right-auto sm:max-w-[280px]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tomato-tint text-hot">
+                  <AreaIcon size={16} />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold">
+                    From a creator you follow
+                  </p>
+                  <p className="truncate text-xs text-soft">
+                    Delivering their own favorite nearby
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* ---------- Founder provenance ---------- */}
-        <div className="mt-10 flex items-center justify-center gap-3 rounded-input border border-line2 bg-surface px-5 py-3 text-center text-sm text-soft">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-herb/15 text-herb">
-            <MicIcon size={16} />
-          </span>
-          <span>
-            From Chip Mahoney, host of{" "}
-            <span className="font-semibold text-ink">The Chip Mahoney Show</span>.
-          </span>
+        <div className="mt-8 flex items-center justify-between gap-3 border-y border-line2 py-4 text-sm">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-herb/15 text-herb">
+              <MicIcon size={16} />
+            </span>
+            <span className="text-soft">
+              Heard on{" "}
+              <span className="font-semibold text-ink">
+                The Chip Mahoney Show
+              </span>
+            </span>
+          </div>
+          <Link
+            href="https://x.com/chipmahoney"
+            className="shrink-0 font-semibold text-hot hover:underline"
+          >
+            Visit the show →
+          </Link>
         </div>
+
+        {/* ---------- How it works ---------- */}
+        <section id="how-it-works" className="mt-12 scroll-mt-10 lg:mt-16">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <SectionEyebrow>How it works</SectionEyebrow>
+              <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight lg:text-5xl">
+                One restaurant.
+                <br />
+                <span className="text-hot">One favorite.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-col divide-y divide-line2">
+              <div className="flex gap-4 pb-6">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                  <UtensilsIcon size={18} />
+                </span>
+                <div>
+                  <p className="font-display text-base font-bold">
+                    Pick the favorite you&rsquo;d recommend anyway.
+                  </p>
+                  <p className="mt-1 text-sm text-soft">
+                    Start your board with one item from one restaurant near
+                    you.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 py-6">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                  <AreaIcon size={18} />
+                </span>
+                <div>
+                  <p className="font-display text-base font-bold">
+                    Set your delivery area and hours.
+                  </p>
+                  <p className="mt-1 text-sm text-soft">
+                    Choose where you&rsquo;ll go, when you&rsquo;re
+                    available, and when to pause your board.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 pt-6">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-line2 text-hot">
+                  <ShareIcon size={18} />
+                </span>
+                <div>
+                  <p className="font-display text-base font-bold">
+                    Share it, accept requests, and deliver.
+                  </p>
+                  <p className="mt-1 text-sm text-soft">
+                    Followers request through your Spread link. You decide
+                    which requests to accept, then pick up and deliver it
+                    yourself.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ---------- Creator story ---------- */}
         <section className="mt-12 lg:mt-16">
@@ -211,26 +284,41 @@ export default async function LandingPage({
           </div>
         </section>
 
-        {/* ---------- Product storytelling ---------- */}
-        <section id="try-it" className="mt-12 scroll-mt-10 lg:mt-16">
-          <div className="mx-auto max-w-[640px] text-center">
-            <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
-              See it come together.
-            </h2>
-            <p className="mt-4 text-[17px] text-soft">
-              Pick a favorite, name it, and watch the same offering move
-              from built to requested &mdash; no separate steps, no
-              guesswork.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
-            <SpreadDemo />
-            <div className="lg:pt-10">
-              <p className="text-sm font-semibold text-ink">
-                Then, a request comes in.
+        {/* ---------- Interactive demo ---------- */}
+        <section
+          id="try-it"
+          className="-mx-5 mt-12 scroll-mt-10 bg-tomato-tint px-5 py-10 lg:mt-16 lg:rounded-card lg:py-14"
+        >
+          <div className="mx-auto w-full max-w-[1120px]">
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-12">
+              <div>
+                <SectionEyebrow>Interactive demo</SectionEyebrow>
+                <h2 className="mt-3 font-display text-4xl font-extrabold leading-tight lg:text-5xl">
+                  One Spread.
+                  <br />
+                  <span className="text-hot">Two sides.</span>
+                </h2>
+              </div>
+              <p className="text-[17px] text-soft">
+                Try building a sample Spread as the creator. Then switch
+                views to see the request a customer would send, and what
+                you&rsquo;d do with it.
               </p>
-              <SampleRequestCard />
+            </div>
+
+            <div className="mt-8">
+              <DemoViewToggle
+                creator={<SpreadDemo />}
+                customer={
+                  <div className="max-w-[480px]">
+                    <p className="text-sm font-semibold text-ink">
+                      What a customer&rsquo;s request looks like, and what
+                      you&rsquo;d do next.
+                    </p>
+                    <SampleRequestCard />
+                  </div>
+                }
+              />
             </div>
           </div>
         </section>
@@ -270,7 +358,8 @@ export default async function LandingPage({
         {/* ---------- Membership ---------- */}
         <section className="mx-auto mt-12 max-w-[640px] lg:mt-16">
           <div className="text-center">
-            <h2 className="font-display text-2xl font-extrabold leading-tight lg:text-4xl">
+            <SectionEyebrow>Membership</SectionEyebrow>
+            <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight lg:text-4xl">
               A membership, not a marketplace.
             </h2>
             <p className="mt-3 text-[15px] text-soft">

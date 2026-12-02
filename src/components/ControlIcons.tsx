@@ -54,3 +54,23 @@ export function MicIcon({ size = 18, className }: IconProps) {
     </svg>
   );
 }
+
+export function UtensilsIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 3c-1.5 1-2.3 2.6-2.3 4.8 0 1.8.9 3 2.3 3.2V21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ShareIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <circle cx="6" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="17.5" cy="6" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="17.5" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.2 10.8 15.3 7.2M8.2 13.2l7.1 3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
