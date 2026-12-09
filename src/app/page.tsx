@@ -112,7 +112,7 @@ export default async function LandingPage({
                   Food only · No drinks or cold items
                 </div>
                 <div className="inline-flex items-center rounded-full bg-herb/15 px-3 py-1.5 text-xs font-semibold text-herb">
-                  $12 to start · covers your first 3 months
+                  Free to build &amp; share · $12 only when you turn on requests
                 </div>
               </div>
 
