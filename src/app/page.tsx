@@ -112,7 +112,7 @@ export default async function LandingPage({
                   Food only · No drinks or cold items
                 </div>
                 <div className="inline-flex items-center rounded-full bg-herb/15 px-3 py-1.5 text-xs font-semibold text-herb">
-                  Free to build &amp; share · $12 only when you turn on requests
+                  Free to build · $12 to activate, share &amp; accept requests
                 </div>
               </div>
 
@@ -397,8 +397,8 @@ export default async function LandingPage({
               A membership, not a marketplace.
             </h2>
             <p className="mt-3 text-[15px] text-soft">
-              Build and share your board for free. Pay only once you turn
-              requests on.
+              Build your board for free. Activating membership turns on
+              sharing and accepting requests.
             </p>
           </div>
 
