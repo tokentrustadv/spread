@@ -53,6 +53,34 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Spread",
+      url: siteUrl,
+      logo: `${siteUrl}/favicon.png`,
+      description: missionLine,
+      sameAs: ["https://x.com/chipmahoney9"],
+    },
+    {
+      "@type": "Service",
+      serviceType: "Creator-owned delivery membership",
+      provider: { "@type": "Organization", name: "Spread", url: siteUrl },
+      areaServed: "US",
+      description: missionLine,
+      offers: {
+        "@type": "Offer",
+        price: "12",
+        priceCurrency: "USD",
+        description:
+          "Membership activation — $12 total for the first three months, then $12/month. No commission on sales.",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -64,6 +92,11 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${quicksand.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <div className="ambient-glow">
           <div
             className="absolute -left-32 -top-32 h-96 w-96 rounded-full opacity-[0.12] blur-3xl"

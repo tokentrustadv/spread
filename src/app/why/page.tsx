@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 export const metadata = {
   title: "Why Spread — delivery, flipped",
@@ -28,15 +30,22 @@ const problems = [
 export default function WhyPage() {
   return (
     <main className="frame py-10">
-      <h1 className="font-display text-3xl font-extrabold leading-[1.05]">
-        Delivery isn&rsquo;t broken because of drivers.{" "}
-        <span className="bg-node bg-clip-text text-transparent">
-          It&rsquo;s broken because of the apps.
-        </span>
-      </h1>
-      <p className="mt-4 text-[17px] text-soft">
-        If you&rsquo;ve driven for one, you already know this list.
-      </p>
+      <Link href="/" aria-label="Spread home">
+        <Logo size={20} />
+      </Link>
+
+      <div className="mt-8">
+        <SectionEyebrow>Why Spread</SectionEyebrow>
+        <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05]">
+          Delivery isn&rsquo;t broken because of drivers.{" "}
+          <span className="bg-node bg-clip-text text-transparent">
+            It&rsquo;s broken because of the apps.
+          </span>
+        </h1>
+        <p className="mt-4 text-[17px] text-soft">
+          If you&rsquo;ve driven for one, you already know this list.
+        </p>
+      </div>
 
       <div className="mt-8 flex flex-col gap-5">
         {problems.map((p) => (

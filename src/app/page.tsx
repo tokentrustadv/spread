@@ -173,6 +173,29 @@ export default async function LandingPage({
           </Link>
         </div>
 
+        {/* ---------- Not another gig app ---------- */}
+        <section className="mt-10 lg:mt-14">
+          <div className="rounded-card border border-line2 bg-surface p-6 lg:p-8">
+            <SectionEyebrow>Not another gig app</SectionEyebrow>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight lg:text-4xl">
+              No algorithm. No markup.{" "}
+              <span className="text-hot">No skimmed tips.</span>
+            </h2>
+            <p className="mt-4 max-w-[60ch] text-[15px] text-soft">
+              Delivery apps decide your rate, your route, and your
+              customer. On Spread, there&rsquo;s no algorithm &mdash; just
+              your own favorite item, your own price, and your own
+              customers, who already found you because they trust you.
+            </p>
+            <Link
+              href="/why"
+              className="mt-4 inline-block text-sm font-semibold text-hot hover:underline"
+            >
+              See exactly what&rsquo;s broken about the apps →
+            </Link>
+          </div>
+        </section>
+
         {/* ---------- How it works ---------- */}
         <section id="how-it-works" className="mt-10 scroll-mt-10 lg:mt-14">
           <div className="max-w-[640px]">

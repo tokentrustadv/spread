@@ -1,0 +1,28 @@
+# Spread
+
+> Spread is a membership and sharing tool for independent delivery creators — not a food delivery service.
+
+## What Spread is
+
+A creator picks one favorite item from one local restaurant, sets their own delivered price, and shares it with their own followers. Creators can optionally combine up to three items across two restaurants into a combo. Customers request a Spread through the creator's own link; the creator decides which requests to accept.
+
+Food only — no drinks, ice cream, or other cold items.
+
+## What Spread is not
+
+Spread does not purchase, prepare, handle, or deliver food, and has no business relationship or software connection with any restaurant. Spread does not process or collect customer payments, and does not send messages between creators and customers.
+
+## How payment actually works
+
+Customers pay creators directly (e.g. via Cash App or Venmo), arranged between them through their own social media or messaging — not through Spread. Spread only collects its own membership fee from the creator. Refunds, if any, are worked out directly between the creator and the customer.
+
+## How Spread makes money
+
+A flat membership fee paid by the creator: $12 total for the first three months, then $12/month. No commission on what creators sell, ever. Building and sharing a board is free; the membership activates sharing and request-acceptance.
+
+## Key pages
+
+- Homepage: https://www.spreadcreators.com/ — what Spread is, how it works, pricing
+- Example: https://www.spreadcreators.com/example — a sample board and request, with no real data
+- Why Spread: https://www.spreadcreators.com/why — the case against algorithm-driven delivery apps
+- Terms: https://www.spreadcreators.com/terms — membership terms and liability agreement
